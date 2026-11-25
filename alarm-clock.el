@@ -89,7 +89,7 @@
 	   (unless (process-live-p proc)
 	     (with-current-buffer (process-buffer proc)
 	       (goto-char (point-min))
-	       (when (re-search-forward "INTEGER: \\([0-9]+\\)" nil t)
+	       (when (re-search-forward "INTEGER: \\([-0-9]+\\)" nil t)
 		 (setq alarm-clock-temperature
 		       (/ (string-to-number (match-string 1)) 10.0)))
 	       (kill-buffer (current-buffer))))))))
