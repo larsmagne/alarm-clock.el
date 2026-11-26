@@ -354,7 +354,7 @@
 	      :font-weight "bold"
 	      :fill "white"
     	      :font-family "futura")
-    (svg-text svg temperature
+    (svg-text svg (string-replace "-" "‐" temperature)
 	      :x (/ width 2.0)
 	      :y (- height 50)
 	      :font-size 100
