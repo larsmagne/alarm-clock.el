@@ -112,7 +112,8 @@
 	   (lambda (proc _status)
 	     (unless (process-live-p proc)
 	       (with-current-buffer (process-buffer proc)
-		 (setq alarm-clock-sleeve (buffer-string))
+		 (when (cl-plusp (buffer-size))
+		   (setq alarm-clock-sleeve (buffer-string)))
 		 (kill-buffer (current-buffer)))))))))
 
 (defvar-keymap alarm-clock-mode-map
