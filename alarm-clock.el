@@ -96,7 +96,7 @@
 
 (defvar alarm-clock-sleeve-process nil)
 (defvar alarm-clock-sleeve nil)
-  
+
 (defun alarm-clock-get-sleeve ()
   (when alarm-clock-sleeve-process
     (delete-process alarm-clock-sleeve-process))
@@ -112,7 +112,7 @@
 	   (lambda (proc _status)
 	     (unless (process-live-p proc)
 	       (with-current-buffer (process-buffer proc)
-		 (when (cl-plusp (buffer-size))
+		 (when (zerop (process-exit-status proc))
 		   (setq alarm-clock-sleeve (buffer-string)))
 		 (kill-buffer (current-buffer)))))))))
 
