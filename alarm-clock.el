@@ -194,6 +194,13 @@
 	       default-frame-alist))
   (blink-cursor-mode -1)
   (start-alarm-clock)
+  ;; If we lost power and then got it back, then set the alarm clock
+  ;; to whatever it was before the power lossage.
+  (when (file-exists-p "~/alarm.txt")
+    (with-temp-buffer
+      (insert-file-contents "~/alarm.txt")
+      (let ((alarm-clock-key-sequence (buffer-string)))
+	(alarm-clock-set-alarm))))
   (alarm-clock-reposition)
   (alarm-clock-reposition 10))
 
@@ -248,8 +255,16 @@
 	(setq time "")))
     (setq alarm-clock-alarm-time time)
     (if (equal time "")
-	(when (cl-plusp (length input))
-	  (alarm-clock-message (format "Invalid: %S" input)))
+	(progn
+	  (when (file-exists-p "~/alarm.txt")
+	    (delete-file "~/alarm.txt"))
+	  (when (cl-plusp (length input))
+	    (alarm-clock-message (format "Invalid: %S" input))))
+      ;; Save the alarm in case the power goes.
+      (with-temp-buffer
+	(insert input)
+	(write-region (point-min) (point-max)
+		      "~/alarm.txt" nil 'silent))
       (let ((when (alarm-clock-number-of-seconds-until time)))
 	(setq alarm-clock-alarm 
 	      (run-at-time when nil #'alarm-clock-sound-alarm)
